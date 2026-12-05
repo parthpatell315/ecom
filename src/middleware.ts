@@ -9,8 +9,8 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Allow Admin portal, API routes, and webhooks
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api')) {
+  // 1. Allow Admin portal, API routes, webhooks, and test-pay page
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api') || pathname.startsWith('/test-pay')) {
     return NextResponse.next();
   }
 
